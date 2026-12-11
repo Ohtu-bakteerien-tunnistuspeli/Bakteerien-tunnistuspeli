@@ -30,6 +30,7 @@ jobs:
       uses: actions/setup-node@v7
       with:
         node-version: 24
+        package-manager-cache: false
     - run: npm ci && cd ../backend && npm ci && cd ../frontend && npm run library
     - run: npm run build --if-present
     - name: Start MongoDB
@@ -41,13 +42,9 @@ jobs:
         SECRET: ${{ secrets.SECRET }}
         PORT: 3001
         IMAGEURL: 'images'
-    - name: Cypress run with retry
-      uses: nick-fields/retry@v3
-      with:
-        timeout_minutes: 6
-        max_attempts: 2
-        command: npx cypress install && npx cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
-
+    - name: Install cypress
+      working-directory: ./frontend
+      run: npx cypress install &&  npx cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
     - uses: actions/upload-artifact@v7
       if: failure()
       with:
