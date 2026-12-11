@@ -16,7 +16,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [24.x]
+        node-version: [24.24.0]
         mongodb-version: [4.4.30]
 
     steps:
@@ -57,7 +57,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [24.x]
+        node-version: [24.24.0]
         mongodb-version: [4.4.30]
     steps:
     - uses: actions/checkout@v7
