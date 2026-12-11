@@ -39,7 +39,7 @@ jobs:
         IMAGEURL: 'images'
     - name: Install cypress
       run: npx cypress install
-    - name: Cypress run
+    - name: Cypress run game.js
       uses: cypress-io/github-action@v7
       with:
         browser: chrome
@@ -47,8 +47,58 @@ jobs:
         start: npm start
         wait-on: http://localhost:3000
         wait-on-timeout: 300
-        spec: cypress/e2e/*
-        config-file: cypress.config.js 
+        spec: cypress/e2e/game
+        config-file: cypress.config.js
+    - name: Cypress run game
+      uses: cypress-io/github-action@v7
+      with:
+        browser: chrome
+        working-directory: frontend
+        start: npm start
+        wait-on: http://localhost:3000
+        wait-on-timeout: 300
+        spec: cypress/e2e/bacteriaGame.js
+        config-file: cypress.config.js
+    - name: Cypress run credit
+      uses: cypress-io/github-action@v7
+      with:
+        browser: chrome
+        working-directory: frontend
+        start: npm start
+        wait-on: http://localhost:3000
+        wait-on-timeout: 300
+        spec: cypress/e2e/credit.js
+        config-file: cypress.config.js
+    - name: Cypress run profile
+      uses: cypress-io/github-action@v7
+      with:
+        browser: chrome
+        working-directory: frontend
+        start: npm start
+        wait-on: http://localhost:3000
+        wait-on-timeout: 300
+        spec: cypress/e2e/profile.js
+        config-file: cypress.config.js
+    - name: Cypress run testManagement
+      uses: cypress-io/github-action@v7
+      with:
+        browser: chrome
+        working-directory: frontend
+        start: npm start
+        wait-on: http://localhost:3000
+        wait-on-timeout: 300
+        spec: cypress/e2e/testManagement.js
+        config-file: cypress.config.js
+    - name: Cypress run userManagement
+      uses: cypress-io/github-action@v7
+      with:
+        browser: chrome
+        working-directory: frontend
+        start: npm start
+        wait-on: http://localhost:3000
+        wait-on-timeout: 300
+        spec: cypress/e2e/userManagement.js
+        config-file: cypress.config.js
   backend:
     runs-on: ubuntu-latest
     defaults:
