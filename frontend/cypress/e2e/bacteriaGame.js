@@ -238,6 +238,7 @@ describe('Game', () => {
         cy.addBacterium({ name: 'testdelete' })
         cy.contains('Bakteerien hallinta').click()
         cy.contains('testdelete').parent().find('#delete').click()
+        cy.wait(3000)
         cy.get('div').should('not.contain', 'testdelete')
       })
 
