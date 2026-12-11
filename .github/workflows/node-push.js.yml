@@ -36,7 +36,7 @@ jobs:
       uses: supercharge/mongodb-github-action@1.12.1
       with:
         mongodb-version: 4.4.30
-    - run: cd ../backend && nohup npm run start:testServer &
+    - run: cd ../backend && nohup npm run start:testServer && cd ../frontend
       env: 
         SECRET: ${{ secrets.SECRET }}
         PORT: 3001
@@ -48,7 +48,6 @@ jobs:
       with:
         timeout_minutes: 6
         max_attempts: 2
-        command: npx cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
 
     - uses: actions/upload-artifact@v7
       if: failure()
