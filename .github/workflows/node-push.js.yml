@@ -30,7 +30,6 @@ jobs:
       uses: actions/setup-node@v7
       with:
         node-version: 24
-        cache: npm
     - run: npm ci && cd ../backend && npm ci && cd ../frontend && npm run library
     - run: npm run build --if-present
     - name: Start MongoDB
@@ -49,7 +48,7 @@ jobs:
       with:
         timeout_minutes: 6
         max_attempts: 2
-        command: ./frontend/node_modules/.bin/cypress run --headless --browser chrome --spec 'game.js'
+        command: ./frontend/node_modules/.bin/cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"'
 
     - uses: actions/upload-artifact@v7
       if: failure()
