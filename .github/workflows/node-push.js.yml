@@ -41,14 +41,12 @@ jobs:
         SECRET: ${{ secrets.SECRET }}
         PORT: 3001
         IMAGEURL: 'images'
-    - name: Install cypress
-      run: npx cypress install
     - name: Cypress run with retry
       uses: nick-fields/retry@v3
       with:
         timeout_minutes: 6
         max_attempts: 2
-        command: npx cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
+        command: npx cypress install && npx cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
 
     - uses: actions/upload-artifact@v7
       if: failure()
