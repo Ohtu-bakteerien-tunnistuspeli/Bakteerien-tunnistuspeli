@@ -16,21 +16,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        spec: [
-          backteriaGame,
-          caseManagement,
-          credit,
-          game,
-          testManagent,
-          userManagement
-        ]
+        node-version: [24.23.0]
+        mongodb-version: [4.4.30]
+
     steps:
     - uses: actions/checkout@v7
     - name: Use Node.js 24
       uses: actions/setup-node@v7
       with:
-        node-version: 24
+        node-version: ${{ matrix.node-version }}
         package-manager-cache: false
+    - run: npm ci && cd ../backend && npm ci && cd ../frontend && npm run library
+    - run: npm run build --if-present
     - name: Start MongoDB
       uses: supercharge/mongodb-github-action@1.12.1
       with:
@@ -46,11 +43,18 @@ jobs:
         SECRET: ${{ secrets.SECRET }}
         PORT: 3001
         IMAGEURL: 'images'
-    - uses: actions/upload-artifact@v7
-      if: failure()
+    - name: Install cypress
+      run: npx cypress install
+    - name: Cypress run
+      uses: cypress-io/github-action@v7
       with:
-        name: Cypress videos
-        path: /home/runner/work/bakteeripeli/bakteeripeli/cypress/videos
+        browser: chrome
+        working-directory: frontend
+        start: npm start
+        wait-on: http://localhost:3000
+        wait-on-timeout: 300
+        spec: cypress/e2e/*
+        config-file: cypress.config.js 
   backend:
     runs-on: ubuntu-latest
     defaults:
@@ -59,7 +63,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [24.24.0]
+        node-version: [24.x]
         mongodb-version: [4.4.30]
     steps:
     - uses: actions/checkout@v7
