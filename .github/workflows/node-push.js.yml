@@ -31,20 +31,21 @@ jobs:
       with:
         node-version: 24
         package-manager-cache: false
-    - run: npm ci && cd ../backend && npm ci && cd ../frontend && npm run library
-    - run: npm run build --if-present
     - name: Start MongoDB
       uses: supercharge/mongodb-github-action@1.12.1
       with:
         mongodb-version: 4.4.30
-    - run: cd ../backend && nohup npm run start:testServer &
+    - name: Install cypress
+      run: |
+        npm ci && cd ../backend && npm ci && cd ../frontend && npm run library
+        npm run build --if-present
+        cd ../backend && nohup npm run start:testServer &
+        npx cypress install
+        npx cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
       env: 
         SECRET: ${{ secrets.SECRET }}
         PORT: 3001
         IMAGEURL: 'images'
-    - name: Install cypress
-      working-directory: ./frontend
-      run: npx cypress install &&  npx cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
     - uses: actions/upload-artifact@v7
       if: failure()
       with:
