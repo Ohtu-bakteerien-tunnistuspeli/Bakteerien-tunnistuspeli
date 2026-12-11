@@ -37,7 +37,7 @@ jobs:
         PORT: 3001
         IMAGEURL: 'images'
     - run: npx cypress install
-    - run: npm start
+    - run: nohup npm start &
     - run: npm run test:e2e
       
   backend:
