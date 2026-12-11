@@ -39,6 +39,8 @@ jobs:
         IMAGEURL: 'images'
     - name: Install cypress
       run: npx cypress install
+    - name: Update browserlist
+      run:  npx update-browserslist-db@latest
     - name: Cypress run
       uses: cypress-io/github-action@v7
       with:
@@ -48,7 +50,7 @@ jobs:
         wait-on: http://localhost:3000
         wait-on-timeout: 300
         spec: cypress/e2e/*
-      
+        screenshotOnRunFailure: false
   backend:
     runs-on: ubuntu-latest
     defaults:
