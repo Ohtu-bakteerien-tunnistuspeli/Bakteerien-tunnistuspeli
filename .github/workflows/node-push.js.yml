@@ -47,9 +47,9 @@ jobs:
         start: npm start
         wait-on: http://localhost:3000
         wait-on-timeout: 300
-        spec: cypress/e2e/game
+        spec: cypress/e2e/game.js
         config-file: cypress.config.js
-    - name: Cypress run game
+    - name: Cypress run bacteriaGame
       uses: cypress-io/github-action@v7
       with:
         browser: chrome
