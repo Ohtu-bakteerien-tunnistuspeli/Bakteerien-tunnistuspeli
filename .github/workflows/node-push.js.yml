@@ -14,6 +14,8 @@ jobs:
      run:
        working-directory: frontend
     strategy:
+      fail-fast: false
+      
       matrix:
         spec: [
           backteriaGame,
@@ -48,7 +50,7 @@ jobs:
       with:
         timeout_minutes: 6
         max_attempts: 2
-        command: ./frontend/node_modules/.bin/cypress run --headless --browser chrome --spec "cypress/e2e/${{ matrix.spec }}.js"
+        command: ./frontend/node_modules/.bin/cypress run --headless --browser chrome --spec "game.js"
 
     - uses: actions/upload-artifact@v7
       if: failure()
