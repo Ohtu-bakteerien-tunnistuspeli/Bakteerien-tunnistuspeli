@@ -7,7 +7,7 @@ const libraryGame = library.backend.game
 gameRouter.get('/:id', async (request, response) => {
   if (request.user) {
     try {
-      const caseToGet = await Case.findById(request.params.id).select('name anamnesis samples completionText')
+      const caseToGet = await Case.findById({ _id: request.params.id }).select('name anamnesis samples completionText')
       const samples = caseToGet.samples.map(sample => {
         return { description: sample.description, id: sample._id }
       })
@@ -30,7 +30,7 @@ gameRouter.get('/:id', async (request, response) => {
 gameRouter.post('/:id/checkSamples', async (request, response) => {
   if (request.user) {
     try {
-      const caseToCheck = await Case.findById(request.params.id)
+      const caseToCheck = await Case.findById({ _id: request.params.id })
       let isRight = true
       let correctSamples = caseToCheck.samples.filter(sample => sample.rightAnswer).map(sample => sample.description)
       if (request.body.samples && correctSamples.length === request.body.samples.length) {
@@ -58,7 +58,7 @@ gameRouter.post('/:id/checkSamples', async (request, response) => {
 gameRouter.post('/:id/checkTests', async (request, response) => {
   if (request.user) {
     try {
-      const caseToCheck = await Case.findById(request.params.id)
+      const caseToCheck = await Case.findById({ _id: request.params.id })
         .populate('bacterium', { name: 1 })
         .populate({
           path: 'testGroups.tests.test',
